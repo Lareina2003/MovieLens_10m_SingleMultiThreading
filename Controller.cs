@@ -41,7 +41,7 @@ namespace MovieLens.Controllers
 
             }
 
-            Console.WriteLine($"Loaded {movies.Count} movies ✅");
+            Console.WriteLine($"Loaded {movies.Count} movies");
             return movies;
         }
 
@@ -155,7 +155,7 @@ namespace MovieLens.Controllers
 
         public static void GenerateReports(Dictionary<int, Movie> movies, Aggregation agg, string outDir = "Reports10M")
         {
-            // 👇 remove the old line that was here:
+            //remove the old line that was here:
             // string outDir = "Reports10M";
 
             Directory.CreateDirectory(outDir);
@@ -170,7 +170,7 @@ namespace MovieLens.Controllers
                     ReportView.SaveCSV($"Top10_{g}", GetTopN(agg.GenreTotals[g], movies, 10, 10), outDir);
             }
 
-            Console.WriteLine($"✅ Reports generated in '{outDir}' folder.");
+            Console.WriteLine($" Reports generated in '{outDir}' folder.");
         }
 
     }
