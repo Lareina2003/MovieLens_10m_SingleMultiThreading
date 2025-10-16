@@ -21,7 +21,7 @@ namespace MovieLens.Views
                 sb.AppendLine($"{rank},{r.MovieId},\"{Escape(r.Title)}\",{r.Avg:F3},{r.Count}").Replace("\"", "\"\"");
 
             File.WriteAllText(filePath, sb.ToString(), Encoding.UTF8);
-            Console.WriteLine($"✅ {reportName}.csv saved ({rows.Count} rows)");
+            Console.WriteLine($"{reportName}.csv saved ({rows.Count} rows)");
         }
 
         private static string Escape(string text) =>
