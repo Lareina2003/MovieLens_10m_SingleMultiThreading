@@ -9,14 +9,14 @@ namespace MovieLens
     {
         static void Main(string[] args)
         {
-            Console.WriteLine("🎬 MovieLens OLAP - 10M Dataset (Single vs Multi-thread Comparison)\n");
+            Console.WriteLine(" MovieLens OLAP - 10M Dataset (Single vs Multi-thread Comparison)\n");
 
             Console.Write("Enter path to MovieLens 10M folder (containing movies.dat, ratings.dat): ");
             string path = Console.ReadLine().Trim('"');
 
             if (!File.Exists(Path.Combine(path, "movies.dat")) || !File.Exists(Path.Combine(path, "ratings.dat")))
             {
-                Console.WriteLine("❌ movies.dat or ratings.dat not found.");
+                Console.WriteLine(" movies.dat or ratings.dat not found.");
                 return;
             }
 
@@ -29,7 +29,7 @@ namespace MovieLens
             Controller10M.GenerateReports(movies, aggSingle, "Reports10M_Single");
             swSingle.Stop();
             double timeSingle = swSingle.Elapsed.TotalSeconds;
-            Console.WriteLine($"✅ Single-thread completed in {timeSingle:F2} seconds\n");
+            Console.WriteLine($"Single-thread completed in {timeSingle:F2} seconds\n");
 
             // ---------- MULTI THREAD ----------
             Console.WriteLine("⚙️ Running in MULTI-THREAD mode...");
@@ -38,7 +38,7 @@ namespace MovieLens
             Controller10M.GenerateReports(movies, aggMulti, "Reports10M_Multi");
             swMulti.Stop();
             double timeMulti = swMulti.Elapsed.TotalSeconds;
-            Console.WriteLine($"✅ Multi-thread completed in {timeMulti:F2} seconds\n");
+            Console.WriteLine($"Multi-thread completed in {timeMulti:F2} seconds\n");
 
             // ---------- SUMMARY ----------
             var summaryFile = "ProcessingTime_Comparison.csv";
@@ -47,8 +47,8 @@ namespace MovieLens
                 $"SingleThread,{timeSingle:F2}\n" +
                 $"MultiThread,{timeMulti:F2}\n");
 
-            Console.WriteLine("📊 Summary written to ProcessingTime_Comparison.csv");
-            Console.WriteLine("All reports generated successfully ✅");
+            Console.WriteLine("Summary written to ProcessingTime_Comparison.csv");
+            Console.WriteLine("All reports generated successfully ");
         }
     }
 }
